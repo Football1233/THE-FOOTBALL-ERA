@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FOOTBALL LIFE — 선수 & 구단 커리어</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#263750;--text:#eef4ff;--muted:#9aabc3;--green:#49d49a;--blue:#75aaff;--gold:#f2c66d;--red:#ff7b82}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2c 60%,#0b1220);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#0c1525ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding:14px max(16px,calc((100vw - 980px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:1.2px}.brand span{color:var(--green)}.season{font-size:12px;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:18px 14px 100px}.hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:25px;margin:4px 0}.hero p{color:var(--muted);font-size:13px;margin:0}.pill{border:1px solid #315b50;background:#14352f;color:#9af0ce;border-radius:999px;padding:7px 10px;font-size:11px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.player{grid-column:span 7}.club{grid-column:span 5}.wide{grid-column:span 12}.half{grid-column:span 6}.card h2{font-size:14px;margin:0 0 13px;display:flex;justify-content:space-between;align-items:center}.muted{color:var(--muted)}.player-head{display:flex;gap:12px;align-items:center}.avatar{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#214c58,#173044);display:grid;place-items:center;font-size:28px;border:1px solid #397064}.name{font-size:20px;font-weight:850}.sub{font-size:12px;color:var(--muted);margin-top:3px}.rating{margin-left:auto;text-align:center}.rating strong{font-size:29px;color:var(--green);display:block;line-height:1}.rating small{font-size:10px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{background:var(--panel2);padding:9px;border-radius:11px}.stat label{font-size:10px;color:var(--muted);display:block}.stat b{font-size:17px}.bar{height:6px;background:#26364c;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{height:100%;display:block;background:linear-gradient(90deg,#2ba77a,#7be0b7);border-radius:9px}.clubtop{display:flex;gap:10px;align-items:center}.crest{width:48px;height:48px;border-radius:14px;background:#263c58;display:grid;place-items:center;font-size:25px}.clubname{font-weight:800}.money{font-size:20px;font-weight:850;color:var(--gold);margin-top:3px}.metricrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #223148;font-size:12px}.metricrow:last-child{border:0}.metricrow span{color:var(--muted)}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.btn{border:1px solid #34506d;background:#1b2c43;color:var(--text);padding:11px 9px;border-radius:11px;font-weight:750;font-size:12px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#16845f,#1caa79);border-color:#35c594;color:#061a15}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:not-allowed}.section-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.fixture{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:var(--panel2);border-radius:12px}.team{text-align:center;flex:1;font-size:12px;font-weight:750}.vs{text-align:center;min-width:80px}.vs strong{font-size:21px}.vs small{display:block;color:var(--muted);font-size:10px}.feed{max-height:210px;overflow:auto}.event{padding:9px 0;border-bottom:1px solid #223148;font-size:12px;line-height:1.45}.event:last-child{border:0}.event time{color:var(--green);font-weight:800;margin-right:7px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0c1525f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.navin{display:flex;width:min(680px,100%);justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 12px;cursor:pointer}.nav button b{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--green)}.hidden{display:none!important}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#1c3e36;border:1px solid #367e69;color:#c8ffea;padding:10px 15px;border-radius:12px;z-index:10;font-size:12px;box-shadow:0 8px 30px #0006}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:10px 5px;border-bottom:1px solid #26364b}.table th{color:var(--muted);font-weight:600}.tag{font-size:10px;border-radius:6px;padding:3px 6px;background:#243a53;color:#b9d5ff}.positive{color:var(--green)}.negative{color:var(--red)}.world-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.world-controls label{font-size:11px;color:var(--muted)}.world-controls select{display:block}.club-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.club-option{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px}.input{width:100%;background:#0c1728;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px;margin-top:5px}
+@media(max-width:650px){.player,.club{grid-column:span 12}.half{grid-column:span 12}.hero h1{font-size:22px}.actions{grid-template-columns:repeat(3,1fr)}main{padding-top:14px}.card{padding:13px}}
+
+.market-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.market-player{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12px}
+.market-player b{display:block;margin-bottom:4px}.market-player small{color:var(--muted)}
+@media(max-width:420px){.market-grid{grid-template-columns:1fr}}
+
+.game-panel{background:#0d1929;border:1px solid #2b405b;border-radius:13px;padding:13px;margin-top:12px}
+.game-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.game-actions .btn{min-height:43px}.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.choice{background:#1b2c43;border:1px solid #34506d;color:var(--text);padding:13px 8px;border-radius:10px;font-weight:750;cursor:pointer}
+.choice:disabled{opacity:.4}.progress{height:8px;border-radius:9px;background:#26364c;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--green);width:0}
+@media(max-width:420px){.game-actions{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">FOOTBALL<span> LIFE</span></div><div class="season" id="topSeason">2026 / 시즌 1</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">CAREER SIMULATION</div><h1 id="greeting">나의 축구 인생</h1><p id="dateLine">프리시즌 · 1일차</p><p style="margin-top:5px;color:#7f91aa;font-size:10px">※ 구단·리그·선수는 모두 가상 설정입니다.</p></div><div class="pill" id="statusPill">● 구단 운영 중</div></section>
+<section id="home" class="grid">
+ <article class="card player"><h2>나의 선수 <span class="tag">핵심 선수</span></h2><div class="player-head"><div class="avatar">⚽</div><div><div class="name" id="pname">김민준</div><div class="sub" id="pmeta">대한민국 · 17세 · ST</div><div class="sub" id="pclub">한강 시티 FC</div></div><div class="rating"><strong id="ovr">62</strong><small>종합 능력</small></div></div><div class="stats" id="stats"></div></article>
+ <article class="card club"><h2>구단 현황 <span class="tag">구단주 겸 감독</span></h2><div class="clubtop"><div class="crest">🛡️</div><div><div class="clubname" id="clubName">한강 시티 FC</div><div class="sub" id="clubLeagueLabel">대한민국 · K-프라임</div><div class="money" id="budget">₩12.0억</div></div></div><div style="margin-top:12px"><div class="metricrow"><span>구단 평판</span><b id="rep">35 / 100</b></div><div class="metricrow"><span>팀 사기</span><b id="morale">72 / 100</b></div><div class="metricrow"><span>리그 순위</span><b id="rank">-</b></div><div class="metricrow"><span>시즌 전적</span><b id="record">0승 0무 0패</b></div></div></article>
+ <article class="card wide"><h2>오늘의 선택 <span class="muted" id="dayLabel">1일차</span></h2><div class="actions"><button class="btn" onclick="train('shoot')">🎯 슈팅 훈련</button><button class="btn" onclick="train('fitness')">🏃 체력 훈련</button><button class="btn" onclick="train('tactics')">📋 전술 훈련</button></div><p class="section-note">훈련은 하루에 한 번 진행할 수 있습니다. 훈련 강도가 높으면 컨디션과 체력이 소모됩니다.</p></article>
+ <article class="card wide"><h2>다음 경기 <span class="tag" id="matchTag">리그 경기</span></h2><div class="fixture"><div class="team">🛡️<br><span id="homeTeamName">한강 시티 FC</span></div><div class="vs"><strong id="fixtureDate">D-3</strong><small>다음 경기까지</small></div><div class="team">⚔️<br><span id="opponent">해운대 웨이브 FC</span></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" style="flex:1" id="advanceBtn" onclick="advance()">하루 진행하기 →</button><button class="btn" id="matchBtn" onclick="playMatch()" disabled>경기 시뮬레이션</button></div><p class="section-note">날짜를 진행하면 훈련 효과, 선수 컨디션, 구단 일정이 반영됩니다. 경기일에는 자동 시뮬레이션이 가능합니다.</p></article>
+ <article class="card wide"><h2>커리어 뉴스</h2><div class="feed" id="feed"></div></article>
+</section>
+<section id="squad" class="grid hidden">
+ <article class="card wide"><h2>1군 스쿼드 <span class="tag">선수단 관리</span></h2><table class="table"><thead><tr><th>선수</th><th>포지션</th><th>나이</th><th>능력</th><th>컨디션</th></tr></thead><tbody id="squadRows"></tbody></table><p class="section-note">현재 프로토타입은 핵심 선수 1명과 가상 선수단을 포함합니다. 이후 영입·방출·포메이션 기능을 확장할 수 있습니다.</p></article>
+ <article class="card half"><h2>전술 설정</h2><label class="muted" style="font-size:11px">팀 전술</label><select class="input" id="tactic" onchange="setTactic(this.value)"><option>균형형</option><option>점유율 축구</option><option>빠른 역습</option><option>높은 압박</option></select><p class="section-note" id="tacticDesc">공격과 수비의 균형을 유지합니다.</p></article>
+ <article class="card half"><h2>훈련 시설</h2><div class="metricrow"><span>훈련장 등급</span><b>1단계</b></div><div class="metricrow"><span>의료 시설</span><b>기본</b></div><button class="btn" style="width:100%;margin-top:10px" onclick="upgrade()">시설 개선 (₩2억)</button></article>
+</section>
+<section id="league" class="grid hidden">
+ <article class="card wide"><h2>세계 리그 선택 <span class="tag">글로벌 커리어</span></h2>
+ <div class="world-controls"><label>리그 선택<select class="input" id="worldLeague" onchange="changeLeague(this.value)"></select></label><label>소속 구단 선택<select class="input" id="worldClub" onchange="changeClub(this.value)"></select></label></div>
+ <p class="section-note">세계 주요 축구 시장을 바탕으로 구성한 가상 리그입니다. 국가·리그 분위기는 참고하되 구단명, 엠블럼, 선수, 유니폼, 대회 표기는 독자적으로 제작했습니다.</p>
+ <h2 style="margin-top:14px">이 리그의 구단</h2><div class="club-list" id="worldClubList"></div>
+ </article>
+ <article class="card wide"><h2>리그 순위 <span class="tag">가상 프로리그 2부</span></h2><table class="table"><thead><tr><th>순위</th><th>구단</th><th>경기</th><th>승점</th></tr></thead><tbody id="leagueRows"></tbody></table><p class="section-note">리그 순위는 시뮬레이션 결과에 따라 갱신됩니다.</p></article>
+ <article class="card wide"><h2>시즌 목표</h2><div class="metricrow"><span>구단 목표</span><b>리그 중위권 진입</b></div><div class="metricrow"><span>선수 목표</span><b>시즌 10골 관여</b></div><div class="metricrow"><span>현재 득점 / 도움</span><b id="contrib">0골 / 0도움</b></div></article>
+</section>
+<section id="records" class="grid hidden">
+ <article class="card wide"><h2>선수 커리어 기록</h2><div class="stats"><div class="stat"><label>출전</label><b id="apps">0</b></div><div class="stat"><label>득점</label><b id="goals">0</b></div><div class="stat"><label>도움</label><b id="assists">0</b></div></div><div class="metricrow" style="margin-top:12px"><span>시장 가치</span><b id="value">₩1.0억</b></div><div class="metricrow"><span>주급</span><b id="wage">₩80만</b></div><div class="metricrow"><span>계약 만료</span><b>2028년 12월</b></div><button class="btn" style="width:100%;margin-top:12px" onclick="resetGame()">새 커리어 시작</button></article>
+</section>
+<section id="market" class="grid hidden">
+ <article class="card wide"><h2>이적시장 <span class="tag">가상 선수 시장</span></h2>
+ <div class="metricrow"><span>구단 예산</span><b id="marketBudget">₩12.0억</b></div>
+ <p class="section-note">선수를 영입하거나 방출할 수 있습니다. 이적료는 선수 능력과 나이에 따라 책정됩니다. 모든 선수는 게임 내 가상 인물입니다.</p>
+ <div class="market-grid" id="marketRows"></div></article>
+ <article class="card wide"><h2>우리 구단 선수단</h2><div class="market-grid" id="ownedRows"></div></article>
+</section>
+
+<section id="development" class="grid hidden">
+ <article class="card wide"><h2>커리어 모드 <span class="tag">선수 · 감독 통합</span></h2>
+  <div class="actions"><button class="btn" id="playerModeBtn" onclick="setCareerMode('player')">⚽ 선수 커리어</button><button class="btn" id="managerModeBtn" onclick="setCareerMode('manager')">🧠 감독 커리어</button><button class="btn" onclick="retirePlayer()">🎓 은퇴 / 감독 전향</button></div>
+  <p class="section-note" id="careerModeText">선수로 성장하면서 구단 운영에도 참여합니다.</p>
+  <div class="metricrow"><span>잠재력</span><b id="potentialLabel">84/100</b></div>
+  <div class="metricrow"><span>성장 단계</span><b id="growthLabel">유망주</b></div>
+  <div class="metricrow"><span>부상 상태</span><b id="injuryLabel">정상</b></div>
+  <button class="btn" style="width:100%;margin-top:10px" onclick="rehab()">재활 / 회복 훈련</button>
+ </article>
+ <article class="card wide"><h2>선수 육성 미니게임 <span class="tag">직접 플레이</span></h2>
+  <p class="section-note">훈련 종목을 고르고 짧은 미니게임을 플레이하세요. 결과 등급에 따라 경험치와 능력치 성장량이 달라집니다. 하루 한 번만 보상 훈련을 받을 수 있습니다.</p>
+  <div class="game-actions">
+   <button class="btn" onclick="startMiniGame('shoot')">🎯 슈팅 정확도</button><button class="btn" onclick="startMiniGame('dribble')">🏃 드리블 코스</button><button class="btn" onclick="startMiniGame('pass')">🤝 패스 정확도</button><button class="btn" onclick="startMiniGame('keeper')">🧤 골키퍼 반응</button><button class="btn" onclick="startMiniGame('sprint')">⚡ 순발력 테스트</button><button class="btn" onclick="autoTraining()">자동 훈련</button>
+  </div>
+  <div class="game-panel" id="miniGamePanel"><b>훈련 대기 중</b><p class="section-note">종목을 선택하면 게임이 시작됩니다.</p></div>
+  <div class="metricrow"><span>훈련 경험치</span><b id="xpLabel">0 XP</b></div>
+ </article>
+ <article class="card half"><h2>기자회견</h2><p class="section-note" id="pressPrompt">경기 후 기자회견에서 답변을 선택해 보세요.</p><div id="pressChoices" class="choice-grid"></div><p class="section-note" id="pressResult">선택에 따라 사기와 언론 관계가 달라집니다.</p></article>
+ <article class="card half"><h2>랜덤 사건</h2><p class="section-note" id="eventText">구단 안팎에서 예기치 못한 일이 발생할 수 있습니다.</p><div class="choice-grid" id="eventChoices"></div></article>
+</section>
+<section id="cups" class="grid hidden">
+ <article class="card wide"><h2>국내 컵대회 <span class="tag">시즌 토너먼트</span></h2>
+ <div class="metricrow"><span>대회</span><b id="cupName">글로벌 챌린지 컵</b></div>
+ <div class="metricrow"><span>진행 단계</span><b id="cupStage">1라운드 대기</b></div>
+ <div class="metricrow"><span>우승 보상</span><b>₩3.0억 + 구단 평판</b></div>
+ <button class="btn primary" style="width:100%;margin-top:12px" onclick="playCup()">컵 경기 진행</button>
+ <p class="section-note" id="cupResult">시즌 중 최대 3회 진행할 수 있는 간이 토너먼트입니다.</p></article>
+ <article class="card wide"><h2>승강제</h2>
+ <div class="metricrow"><span>현재 디비전</span><b id="divisionLabel">1부 리그</b></div>
+ <div class="metricrow"><span>시즌 목표</span><b id="promotionGoal">하위 2팀 강등 회피</b></div>
+ <div class="metricrow"><span>시즌 종료 시</span><b>2부 상위권 승격 · 1부 하위권 강등</b></div>
+ <p class="section-note">현재는 각 국가 리그의 커리어에 1·2부 디비전 상태를 적용한 초기 승강제 프로토타입입니다.</p></article>
+</section>
+</main>
+<nav class="nav"><div class="navin"><button class="active" onclick="tab('home',this)"><b>⌂</b>홈</button><button onclick="tab('squad',this)"><b>♟</b>선수단</button><button onclick="tab('league',this)"><b>▤</b>리그</button><button onclick="tab('records',this)"><b>★</b>기록</button><button onclick="tab('market',this)"><b>⇄</b>이적</button><button onclick="tab('cups',this)"><b>🏆</b>컵</button><button onclick="tab('development',this)"><b>✦</b>육성</button></div></nav>
+<script>
+const initial=()=>({day:1,season:1,age:17,ovr:62,potential:84,xp:0,careerMode:'player',retired:false,injuryDays:0,pressCount:0,randomNext:6,stats:{shoot:65,pass:55,dribble:68,speed:75,physical:48,stamina:82},fitness:90,morale:72,rep:35,budget:12,wins:0,draws:0,losses:0,played:0,goals:0,assists:0,training:false,matchDone:false,facility:1,tactic:'균형형',news:['구단이 김민준 선수와 유망주 계약을 체결했습니다.','한강 시티 FC의 프리시즌 훈련이 시작됐습니다.']});
+const WORLD_LEAGUES={"잉글랜드 프리미어 디비전": ["런던 크라운 FC", "맨체스터 레드브리지", "머지사이드 애슬레틱", "노스햄튼 로열"], "잉글랜드 챔피언 디비전": ["버밍엄 유나이티드", "리즈 노스 FC", "브리스톨 시티즌", "선덜랜드 코스트"], "스페인 프리메라 디비전": ["마드리드 블랑코스", "카탈루냐 블루 FC", "세비야 아틀레티코", "발렌시아 오렌지"], "독일 분데스 디비전": ["라인란트 04", "바이에른 슈타트", "베를린 유니온스타", "함부르크 한자"], "이탈리아 칼초 디비전": ["밀라노 네로", "토리노 그란데", "로마 임페리얼", "나폴리 마리나"], "프랑스 리그 엘리트": ["파리 메트로폴", "마르세유 블루", "리옹 오로라", "모나코 프린스"], "포르투갈 프리메이라": ["리스본 이글스", "포르투 노스", "브라가 마운틴", "코임브라 1912"], "네덜란드 에레 디비전": ["암스테르담 AFC", "로테르담 포트", "에인트호번 라이트", "위트레흐트 돔"], "대한민국 K-프라임": ["한강 시티 FC", "해운대 웨이브 FC", "중원 테크 FC", "서해 포트 FC"], "일본 J-프리미어": ["도쿄 메트로 FC", "오사카 사쿠라", "요코하마 마리너스", "교토 퍼플스타"], "미국 내셔널 사커 리그": ["뉴욕 코스모스", "LA 선셋 FC", "마이애미 팜스", "시애틀 레인"], "브라질 세리에 아우라": ["리우 카니발 FC", "상파울루 파울리스타", "포르투 알레그리", "살바도르 바이아"], "아르헨티나 프리메라": ["부에노스 아이레스 FC", "로사리오 센트럴스타", "코르도바 아틀레틱", "라플라타 유나이티드"]};
+let S=JSON.parse(localStorage.getItem('footballLifeSave')||'null')||initial();
+S.leagueName=S.leagueName||'대한민국 K-프라임';S.clubName=S.clubName||'한강 시티 FC';
+S.division=S.division||1;S.cupPlayed=S.cupPlayed||0;S.cupWins=S.cupWins||0;
+S.potential=S.potential||84;S.xp=S.xp||0;S.careerMode=S.careerMode||'player';S.injuryDays=S.injuryDays||0;S.pressCount=S.pressCount||0;S.randomNext=S.randomNext||6;S.retired=!!S.retired;
+S.roster=S.roster||[{name:'김민준',pos:'ST',age:17,ovr:62,fee:0},{name:'박준호',pos:'GK',age:24,ovr:66,fee:0},{name:'이도현',pos:'CB',age:26,ovr:68,fee:0},{name:'최성민',pos:'CM',age:22,ovr:64,fee:0},{name:'정우진',pos:'RW',age:20,ovr:65,fee:0},{name:'강태욱',pos:'LB',age:25,ovr:63,fee:0}];
+S.market=S.market||[['윤태현','CF',21,70,2.4],['서준혁','AM',19,67,1.8],['한도윤','CB',23,69,2.1],['민재우','GK',20,65,1.2],['장현우','RW',18,64,1.0],['오승민','DM',25,72,3.0],['임시온','LB',22,66,1.5],['백지훈','ST',27,74,3.8]];
+
+function initWorld(){
+ const sel=$('worldLeague');sel.innerHTML=Object.keys(WORLD_LEAGUES).map(n=>`<option ${n===S.leagueName?'selected':''}>${n}</option>`).join('');
+ fillWorldClubs();
+}
+function fillWorldClubs(){
+ const clubs=WORLD_LEAGUES[S.leagueName]||WORLD_LEAGUES['대한민국 K-프라임'];
+ if(!clubs.includes(S.clubName))S.clubName=clubs[0];
+ $('worldClub').innerHTML=clubs.map(n=>`<option ${n===S.clubName?'selected':''}>${n}</option>`).join('');
+ $('worldClubList').innerHTML=clubs.map((n,i)=>`<div class="club-option">${['🛡️','⚔️','🌟','🏟️'][i]} ${n}</div>`).join('');
+ $('clubName').textContent=S.clubName;$('homeTeamName').textContent=S.clubName;$('pclub').textContent=S.clubName;
+ $('clubLeagueLabel').textContent=S.leagueName;
+}
+function changeLeague(n){S.leagueName=n;S.clubName=WORLD_LEAGUES[n][0];fillWorldClubs();log(n+'로 커리어 리그를 변경했습니다.');render();toast('리그가 변경됐습니다.')}
+function changeClub(n){S.clubName=n;fillWorldClubs();log(S.clubName+'로 소속 구단을 변경했습니다.');render();toast('소속 구단 변경 완료')}
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('footballLifeSave',JSON.stringify(S))}
+function won(){return S.wins+'승 '+S.draws+'무 '+S.losses+'패'}
+function money(n){return '₩'+n.toFixed(1)+'억'}
+function log(t){S.news.unshift(t);S.news=S.news.slice(0,18)}
+function render(){
+ if($('clubName')){ $('clubName').textContent=S.clubName;$('homeTeamName').textContent=S.clubName;$('pclub').textContent=S.clubName;$('clubLeagueLabel').textContent=S.leagueName; }
+ $('topSeason').textContent='2026 / 시즌 '+S.season;$('dateLine').textContent=(S.day<=14?'프리시즌':'정규 시즌')+' · '+S.day+'일차';$('dayLabel').textContent=S.day+'일차';
+ $('ovr').textContent=S.ovr;$('pmeta').textContent='대한민국 · '+S.age+'세 · ST';$('budget').textContent=money(S.budget);$('rep').textContent=S.rep+' / 100';$('morale').textContent=S.morale+' / 100';$('record').textContent=won();$('rank').textContent=S.played?rank()+'위':'시즌 시작 전';
+ const names={shoot:'슈팅',pass:'패스',dribble:'드리블',speed:'속도',physical:'피지컬',stamina:'체력'};
+ $('stats').innerHTML=Object.entries(names).map(([k,n])=>`<div class="stat"><label>${n}</label><b>${S.stats[k]}</b><div class="bar"><i style="width:${S.stats[k]}%"></i></div></div>`).join('');
+ let days=3-((S.day-1)%4);$('fixtureDate').textContent='D-'+days;$('opponent').textContent=(WORLD_LEAGUES[S.leagueName]||WORLD_LEAGUES['대한민국 K-프라임']).filter(n=>n!==S.clubName)[Math.floor((S.day-1)/4)%3];
+ $('matchBtn').disabled=days!==0||S.matchDone;$('advanceBtn').disabled=days===0&&!S.matchDone;
+ $('feed').innerHTML=S.news.map((n,i)=>`<div class="event"><time>${i===0?'NEW':'NEWS'}</time>${n}</div>`).join('');
+ $('squadRows').innerHTML=S.roster.map((p,i)=>`<tr><td>${p.name}</td><td>${p.pos}</td><td>${i===0?S.age:p.age}</td><td>${i===0?S.ovr:p.ovr}</td><td>${i===0?S.fitness:85}%</td></tr>`).join('');
+ const leagueClubs=WORLD_LEAGUES[S.leagueName]||WORLD_LEAGUES['대한민국 K-프라임'];const teams=leagueClubs.map((n,i)=>[n,S.played,n===S.clubName?S.wins*3+S.draws:Math.max(0,S.played*(i===1?2:1)+(i%2))]).sort((a,b)=>b[2]-a[2]);
+ $('leagueRows').innerHTML=teams.map((t,i)=>`<tr><td>${i+1}</td><td>${t[0]}</td><td>${t[1]}</td><td><b>${t[2]}</b></td></tr>`).join('');
+ $('contrib').textContent=S.goals+'골 / '+S.assists+'도움';$('apps').textContent=S.played;$('goals').textContent=S.goals;$('assists').textContent=S.assists;$('value').textContent=money(Math.max(1,S.ovr/60*(1+S.goals*.08)));$('wage').textContent='₩80만';
+ $('tactic').value=S.tactic;$('tacticDesc').textContent=({'균형형':'공격과 수비의 균형을 유지합니다.','점유율 축구':'패스와 볼 점유에 강점을 둡니다.','빠른 역습':'속도와 전환 공격을 중시합니다.','높은 압박':'강한 압박으로 공을 빠르게 탈취합니다.'})[S.tactic];
+
+ if($('marketBudget')){
+  $('marketBudget').textContent=money(S.budget);
+  $('marketRows').innerHTML=S.market.map((p,i)=>`<div class="market-player"><b>${p[0]} · ${p[1]}</b><small>${p[2]}세 · OVR ${p[3]} · 이적료 ${money(p[4])}</small><button class="btn primary" style="width:100%;margin-top:8px" onclick="buyPlayer(${i})">영입</button></div>`).join('')||'<p class="muted">현재 영입 가능한 선수가 없습니다.</p>';
+  $('ownedRows').innerHTML=S.roster.map((p,i)=>`<div class="market-player"><b>${p.name} · ${p.pos}</b><small>${p.age}세 · OVR ${p.ovr}</small>${i===0?'':'<button class="btn" style="width:100%;margin-top:8px" onclick="sellPlayer('+i+')">방출</button>'}</div>`).join('');
+  $('cupName').textContent=S.leagueName+' 컵';$('cupStage').textContent=S.cupPlayed>=3?'대회 종료':(S.cupPlayed+1)+' / 3 라운드';
+  $('divisionLabel').textContent=S.division===1?'1부 리그':'2부 리그';$('promotionGoal').textContent=S.division===1?'하위 2팀 강등 회피':'상위 2팀 승격 도전';
+ }
+ save()
+}
+function toast(t){let d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1800)}
+
+let G=null,sprintTimer=null;
+const gameNames={shoot:'슈팅 정확도',dribble:'드리블 코스',pass:'패스 정확도',keeper:'골키퍼 반응',sprint:'순발력 테스트'};
+function recalcOVR(){S.ovr=Math.min(99,Math.round(Object.values(S.stats).reduce((a,b)=>a+b,0)/6))}
+function train(type){
+ if(S.training){toast('오늘은 이미 훈련을 진행했습니다.');return}if(S.injuryDays>0){toast('부상 회복 중입니다. 재활을 진행하세요.');return}if(S.fitness<20){toast('컨디션이 부족합니다. 휴식이 필요합니다.');return}
+ const k=type==='shoot'?'shoot':type==='fitness'?'stamina':'pass';S.stats[k]=Math.min(99,S.stats[k]+1);S.xp+=8;S.fitness=Math.max(10,S.fitness-8);S.training=true;recalcOVR();log('기본 훈련 완료. 경험치 8 XP 획득.');render();toast('훈련 완료!')
+}
+function setCareerMode(mode){S.careerMode=mode;log(mode==='player'?'선수 커리어 중심으로 전환했습니다.':'감독 커리어 중심으로 전환했습니다.');render();toast('커리어 모드 변경')}
+function retirePlayer(){if(S.retired){toast('이미 감독 커리어로 전향했습니다.');return}if(!confirm('선수 생활을 마치고 감독 커리어로 전향할까요?'))return;S.retired=true;S.careerMode='manager';S.morale=Math.min(100,S.morale+5);log('김민준이 선수 생활을 마치고 감독으로 전향했습니다.');render();toast('감독 커리어 시작!')}
+function autoTraining(){if(S.training){toast('오늘 훈련은 이미 완료했습니다.');return}if(S.injuryDays>0){toast('부상 회복 중입니다.');return}const k=['shoot','pass','dribble','speed','physical','stamina'][Math.floor(Math.random()*6)];S.stats[k]=Math.min(99,S.stats[k]+1);S.xp+=7;S.fitness=Math.max(10,S.fitness-7);S.training=true;recalcOVR();log('자동 훈련 완료: '+k+' 능력치 상승.');render();toast('자동 훈련 완료 · 7 XP')}
+function startMiniGame(type){
+ if(S.training){toast('오늘 훈련 보상은 이미 받았습니다.');return}if(S.injuryDays>0){toast('부상 회복 후 훈련할 수 있습니다.');return}if(S.fitness<25){toast('컨디션이 부족합니다.');return}
+ if(sprintTimer){clearInterval(sprintTimer);sprintTimer=null}
+ G={type,round:0,score:0,total:5,sequence:[],taps:0,seconds:5};const panel=$('miniGamePanel');
+ if(['shoot','pass','keeper'].includes(type)){panel.innerHTML='<b>'+gameNames[type]+'</b><p class="section-note" id="gamePrompt"></p><div class="choice-grid" id="gameChoices"></div>';nextChoiceRound();}
+ else if(type==='dribble'){G.sequence=Array.from({length:5},()=>['⬅️','⬆️','➡️'][Math.floor(Math.random()*3)]);panel.innerHTML='<b>드리블 코스</b><p class="section-note">방향 순서를 기억한 뒤 입력하세요.</p><div id="dribbleSeq" style="font-size:24px;letter-spacing:8px;margin:12px 0">'+G.sequence.join(' ')+'</div><div class="choice-grid" id="gameChoices"></div><p class="section-note" id="gamePrompt">방향 입력 0/5</p>';setTimeout(()=>{if(G&&G.type==='dribble')$('dribbleSeq').textContent='순서를 입력하세요';},1800);renderDirectionButtons();}
+ else{panel.innerHTML='<b>순발력 테스트</b><p class="section-note">5초 안에 아래 버튼을 최대한 빠르게 10번 눌러보세요.</p><div class="progress"><i id="sprintBar"></i></div><p id="sprintCount" style="font-size:24px;text-align:center">0 taps</p><button class="btn primary" style="width:100%;padding:18px" onclick="sprintTap()">TAP!</button><p class="section-note" id="gamePrompt">시작 버튼을 누르세요.</p><button class="btn" style="width:100%" onclick="beginSprint()">시작</button>';}
+}
+function nextChoiceRound(){const opts=G.type==='keeper'?['왼쪽','가운데','오른쪽']:G.type==='pass'?['왼쪽 윙','중앙 미드필더','오른쪽 윙','스트라이커']:['왼쪽 상단','오른쪽 상단','왼쪽 하단','오른쪽 하단'];G.options=opts;G.correct=Math.floor(Math.random()*opts.length);$('gamePrompt').textContent=(G.type==='shoot'?'목표 구역: ':G.type==='pass'?'패스 대상: ':'슛 방향: ')+opts[G.correct]+' · '+(G.round+1)+'/5';$('gameChoices').innerHTML=opts.map((v,i)=>'<button class="choice" onclick="answerChoice('+i+')">'+v+'</button>').join('')}
+function answerChoice(i){if(i===G.correct)G.score++;G.round++;if(G.round>=5)finishMiniGame();else nextChoiceRound()}
+function renderDirectionButtons(){$('gameChoices').innerHTML=['⬅️','⬆️','➡️'].map((v,i)=>'<button class="choice" onclick="answerDribble('+i+')">'+v+'</button>').join('')}
+function answerDribble(i){if(['⬅️','⬆️','➡️'][i]===G.sequence[G.round])G.score++;G.round++;$('gamePrompt').textContent='방향 입력 '+G.round+'/5';if(G.round>=5)finishMiniGame()}
+function beginSprint(){if(!G||G.type!=='sprint')return;G.seconds=5;G.taps=0;sprintTimer=setInterval(()=>{G.seconds-=.1;if($('sprintBar'))$('sprintBar').style.width=((5-G.seconds)/5*100)+'%';if(G.seconds<=0){clearInterval(sprintTimer);sprintTimer=null;G.score=Math.min(5,Math.floor(G.taps/2));finishMiniGame()}},100)}
+function sprintTap(){if(!G||G.type!=='sprint'||!sprintTimer)return;G.taps++;$('sprintCount').textContent=G.taps+' taps'}
+function finishMiniGame(){if(!G)return;if(sprintTimer){clearInterval(sprintTimer);sprintTimer=null}const type=G.type,score=G.score,grade=score>=5?'S':score>=4?'A':score>=3?'B':score>=2?'C':'D',xp=({S:24,A:18,B:13,C:8,D:4})[grade],stat=({shoot:'shoot',dribble:'dribble',pass:'pass',keeper:'physical',sprint:'speed'})[type];if(grade!=='D')S.stats[stat]=Math.min(99,S.stats[stat]+(grade==='S'?2:1));S.xp+=xp;S.fitness=Math.max(10,S.fitness-(grade==='S'?13:9));S.training=true;if(S.xp>=100&&S.ovr<S.potential&&S.age<34){S.xp-=100;S.stats[stat]=Math.min(99,S.stats[stat]+1);log('훈련 경험치 누적으로 추가 성장했습니다.')}recalcOVR();$('miniGamePanel').innerHTML='<b>훈련 종료 · 등급 '+grade+'</b><p class="section-note">성공 '+score+'/5 · 경험치 +'+xp+' XP · '+gameNames[type]+'</p><p class="section-note">'+(grade==='S'?'완벽한 훈련입니다!':grade==='A'?'훌륭한 결과입니다.':grade==='B'?'좋은 훈련이었습니다.':'다음 훈련에서 더 집중해 보세요.')+'</p>';log(gameNames[type]+' 미니게임 '+grade+'등급. 경험치 '+xp+' XP 획득.');G=null;render();toast('훈련 결과 '+grade+' 등급!')}
+function rehab(){if(S.injuryDays>0){S.injuryDays=Math.max(0,S.injuryDays-1);S.fitness=Math.min(100,S.fitness+15);log('재활 훈련 진행. 남은 회복 기간 '+S.injuryDays+'일.')}else{S.fitness=Math.min(100,S.fitness+20);log('회복 훈련으로 컨디션을 회복했습니다.')}render();toast('재활 / 회복 완료')}
+function triggerRandomEvent(){
+ const events=[
+  {text:'주전 선수가 출전 시간 부족에 불만을 제기했습니다.',choices:[['출전 기회 약속',()=>{S.morale=Math.min(100,S.morale+5);S.rep=Math.max(0,S.rep-1)}],['경쟁을 강조',()=>{S.morale=Math.max(0,S.morale-3);S.rep=Math.min(100,S.rep+1)}]]},
+  {text:'훈련 도중 김민준 선수가 가벼운 부상을 당했습니다.',choices:[['며칠간 휴식',()=>{S.injuryDays=Math.max(S.injuryDays,2)}],['재활 프로그램',()=>{S.injuryDays=Math.max(S.injuryDays,1);S.budget=Math.max(0,S.budget-.1)}]]},
+  {text:'지역 유망주 스카우팅 보고서가 도착했습니다.',choices:[['스카우팅 투자',()=>{if(S.budget>=.5){S.budget-=.5;S.market.unshift(['신예 유망주','AM',17,63,.5])}else S.rep=Math.min(100,S.rep+1)}],['예산 절약',()=>S.budget+=.2]]},
+  {text:'팬들이 최근 경기 운영에 대해 항의하고 있습니다.',choices:[['팬 간담회 개최',()=>{S.budget=Math.max(0,S.budget-.2);S.rep=Math.min(100,S.rep+4)}],['성적으로 답변',()=>S.morale=Math.max(0,S.morale-2)]]},
+  {text:'스폰서가 구단에 단기 보너스를 제안했습니다.',choices:[['조건 수락',()=>{S.budget+=.6;S.rep=Math.max(0,S.rep-1)}],['장기 관계 우선',()=>S.rep=Math.min(100,S.rep+3)]]}
+ ];
+ const e=events[Math.floor(Math.random()*events.length)];$('eventText').textContent=e.text;$('eventChoices').innerHTML=e.choices.map((c,i)=>'<button class="choice" onclick="resolveEvent('+i+')">'+c[0]+'</button>').join('');window.currentEvent=e;log('랜덤 사건: '+e.text);
+}
+function resolveEvent(i){const e=window.currentEvent;if(!e)return;e.choices[i][1]();$('eventText').textContent='선택 결과가 구단 운영에 반영됐습니다.';$('eventChoices').innerHTML='';window.currentEvent=null;render();toast('사건 처리 완료')}
+function openPressConference(){const qs=[{q:'오늘 경기 결과를 어떻게 평가하십니까?',a:[['선수들의 노력을 칭찬한다',()=>S.morale=Math.min(100,S.morale+4)],['부족한 점을 솔직히 지적한다',()=>S.morale=Math.max(0,S.morale-2)]]},{q:'다음 경기 목표는 무엇입니까?',a:[['승리를 위해 공격적으로 나선다',()=>{S.rep=Math.min(100,S.rep+2);S.morale=Math.max(0,S.morale-1)}],['현실적인 경기 운영을 하겠다',()=>S.morale=Math.min(100,S.morale+2)]]},{q:'최근 유망주 육성에 대한 평가가 있습니다.',a:[['장기적인 성장을 믿는다',()=>{S.rep=Math.min(100,S.rep+2);S.potential=Math.min(99,S.potential+1)}],['당장 성과도 중요하다',()=>S.budget+=.1]]}];const q=qs[Math.floor(Math.random()*qs.length)];$('pressPrompt').textContent=q.q;$('pressChoices').innerHTML=q.a.map((a,i)=>'<button class="choice" onclick="answerPress('+i+')">'+a[0]+'</button>').join('');window.currentPress=q;$('pressResult').textContent='답변을 선택하세요.'}
+function answerPress(i){const q=window.currentPress;if(!q)return;q.a[i][1]();S.pressCount++;$('pressResult').textContent='답변이 보도됐습니다. 사기·평판 변화가 반영됐습니다.';$('pressChoices').innerHTML='';window.currentPress=null;render();toast('기자회견 종료')}
+function advance(){if((S.day-1)%4===3&&!S.matchDone){toast('경기를 먼저 진행해야 합니다.');return}S.day++;S.training=false;S.matchDone=false;S.fitness=Math.min(100,S.fitness+8);
+ if(S.injuryDays>0){S.injuryDays--;if(S.injuryDays===0)log('김민준 선수의 부상이 회복됐습니다.')}
+ S.randomNext--;if(S.randomNext<=0){triggerRandomEvent();S.randomNext=6+Math.floor(Math.random()*5)}if(S.day%7===0){S.budget+=.15;log('주간 스폰서 수익이 구단 예산에 반영됐습니다.')}if(S.day>28){finishSeason();S.season++;S.age++;if(S.age<=23&&S.ovr<S.potential){S.stats.dribble=Math.min(99,S.stats.dribble+1);recalcOVR();log('시즌 성장 보너스: 유망주 능력치가 소폭 상승했습니다.')}else if(S.age>=31){S.stats.speed=Math.max(35,S.stats.speed-1);recalcOVR();log('나이에 따른 신체 능력 변화가 반영됐습니다.')}log('새 시즌이 시작됐습니다. 김민준 선수의 나이가 한 살 증가했습니다.')}render();toast('하루가 지났습니다.')}
+function playMatch(){if(S.matchDone){toast('이미 경기를 진행했습니다.');return}let base=(S.ovr-60)*.035+(S.morale-70)*.008+(S.fitness-70)*.006;let tacticBonus=S.tactic==='점유율 축구'?.04:S.tactic==='빠른 역습'?.03:S.tactic==='높은 압박'?.02:0;let x=Math.random()+base+tacticBonus;let y=Math.random()+.38;let gf=Math.max(0,Math.round(x*2.1)),ga=Math.max(0,Math.round(y*1.8));if(Math.random()<.25)gf++;if(Math.random()<.2)ga++;
+ S.played++;let scored=gf>0&&Math.random()<.62;if(scored){S.goals++;log('김민준 선수가 경기에서 득점했습니다!')}else if(Math.random()<.35){S.assists++;log('김민준 선수가 도움을 기록했습니다.')}
+ if(gf>ga){S.wins++;S.morale=Math.min(100,S.morale+5);S.rep=Math.min(100,S.rep+2);S.budget+=.25;log('경기 승리! '+S.clubName+' '+gf+'-'+ga+' 승리.');}else if(gf===ga){S.draws++;log('경기 무승부. '+S.clubName+' '+gf+'-'+ga+'.')}else{S.losses++;S.morale=Math.max(20,S.morale-4);log('경기 패배. '+S.clubName+' '+gf+'-'+ga+'.')}
+ S.fitness=Math.max(15,S.fitness-22);S.matchDone=true;
+ if(Math.random()<.09&&S.injuryDays===0){S.injuryDays=2;log('경기 중 김민준 선수가 부상을 당했습니다. 2일간 회복이 필요합니다.')}
+ openPressConference();render();toast('경기 종료: '+gf+' - '+ga)}
+
+function buyPlayer(i){const p=S.market[i];if(!p)return;if(S.budget<p[4]){toast('이적료를 지불할 예산이 부족합니다.');return}S.budget-=p[4];S.roster.push({name:p[0],pos:p[1],age:p[2],ovr:p[3],fee:p[4]});S.market.splice(i,1);log(p[0]+' 선수를 '+money(p[4])+'에 영입했습니다.');render();toast('선수 영입 완료!')}
+function sellPlayer(i){if(i===0||!S.roster[i])return;const p=S.roster[i];const fee=Math.max(.3,p.ovr/25);S.budget+=fee;S.roster.splice(i,1);log(p.name+' 선수를 '+money(fee)+'에 방출했습니다.');render();toast('선수 방출 완료!')}
+function playCup(){if(S.cupPlayed>=3){toast('이번 시즌 컵대회가 종료됐습니다.');return}S.cupPlayed++;const win=Math.random()<(0.42+(S.ovr-60)*.008);if(win){S.cupWins++;S.rep=Math.min(100,S.rep+2);S.budget+=.35;$('cupResult').textContent='컵 경기 승리! 다음 라운드로 진출했습니다.';log('컵대회 경기에서 승리했습니다.')}else{$('cupResult').textContent='컵 경기에서 탈락했습니다. 다음 시즌 다시 도전할 수 있습니다.';S.cupPlayed=3;log('컵대회에서 탈락했습니다.')}if(S.cupPlayed===3&&S.cupWins===3){S.budget+=3;S.rep=Math.min(100,S.rep+8);$('cupResult').textContent='컵대회 우승! 보상 ₩3억을 획득했습니다.';log('축하합니다! '+S.clubName+' 컵대회 우승!')}render()}
+function finishSeason(){const pos=rank();if(S.division===2&&pos<=2){S.division=1;log('시즌 종료! '+S.clubName+' 승격에 성공했습니다.')}else if(S.division===1&&pos>=3){S.division=2;log('시즌 종료. '+S.clubName+' 2부 리그로 강등됐습니다.')}else{log('시즌 종료! 현재 디비전에 잔류했습니다.')}S.cupPlayed=0;S.cupWins=0;S.played=0;S.wins=0;S.draws=0;S.losses=0;S.day=1;S.matchDone=false;S.training=false}
+function rank(){return Math.max(1,4-S.wins)}
+function setTactic(v){S.tactic=v;render();toast('전술이 변경됐습니다.')}
+function upgrade(){if(S.budget<2){toast('구단 예산이 부족합니다.');return}S.budget-=2;S.facility++;S.rep=Math.min(100,S.rep+2);log('훈련 시설을 개선했습니다. 선수 성장 환경이 좋아졌습니다.');render();toast('시설 개선 완료!')}
+function tab(id,btn){['home','squad','league','records','market','cups','development'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function resetGame(){if(confirm('현재 커리어를 삭제하고 새로 시작할까요?')){S=initial();render();tab('home',document.querySelector('.nav button'));toast('새 커리어를 시작합니다.')}}
+initWorld();render();
+</script>
+</body>
+</html>
